@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Łowisko">
+    <meta name="theme-color" content="#87CEEB">
+    <title>Łowisko - Gra Wędkarska</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect fill='%2387CEEB' width='192' height='192'/%3E%3Cpath d='M50 80 Q100 40, 140 90' stroke='%23333' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect fill='%2387CEEB' width='180' height='180' rx='40'/%3E%3Ctext x='90' y='110' text-anchor='middle' font-size='80' fill='%23333' font-weight='bold'%3E🎣%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- UI Panel - Top -->
+        <div class="ui-top">
+            <div class="ui-element ui-level">
+                <span id="level">10</span>
+            </div>
+            <div class="ui-element ui-coins">
+                <span id="coins">29462</span> / <span id="coinsMax">28500</span>
+            </div>
+            <div class="ui-element ui-trash">
+                <span>0</span> / <span id="inventory">250</span>
+            </div>
+            <div class="ui-element ui-daily">
+                <span>Progi rzeczne</span>
+            </div>
+        </div>
+
+        <!-- Resources Panel - Left (Hidden on mobile, shown on desktop) -->
+        <div class="ui-left">
+            <div class="resource-item">
+                <span>19609</span>
+            </div>
+            <div class="resource-item">
+                <span>0</span>
+            </div>
+            <div class="resource-item">
+                <span>x</span>
+            </div>
+            <div class="resource-item">
+                <span>x</span>
+            </div>
+        </div>
+
+        <!-- Main Game Canvas -->
+        <canvas id="gameCanvas"></canvas>
+
+        <!-- Fishing Action Button -->
+        <div class="action-button" id="actionButton">
+            <span id="actionText">Zarzuć wędkę</span>
+        </div>
+
+        <!-- Fishing Progress Bar -->
+        <div class="fishing-progress" id="fishingProgress">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <span class="time-counter" id="timeCounter">0:00 / 0:00</span>
+        </div>
+
+        <!-- Inventory Panel - Bottom -->
+        <div class="ui-bottom">
+            <div class="inventory-item" style="background: linear-gradient(135deg, #8B4513, #D2B48C);">
+                <span>0</span>
+            </div>
+            <div class="inventory-item" style="background: linear-gradient(135deg, #8B4513, #D2B48C);">
+                <span>0</span>
+            </div>
+            <div class="inventory-item" style="background: linear-gradient(135deg, #8B4513, #D2B48C);">
+                <span>0</span>
+            </div>
+            <div class="inventory-item" style="background: linear-gradient(135deg, #8B4513, #D2B48C);">
+                <span>0</span>
+            </div>
+            <div class="inventory-item empty"></div>
+        </div>
+    </div>
+
+    <!-- Mobile Touch Feedback -->
+    <div class="touch-feedback" id="touchFeedback"></div>
+
+    <script src="game.js"></script>
+</body>
+</html>
